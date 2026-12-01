@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
 import { LINKS } from '../lib/content'
+import { useGitHubStars } from '../lib/github-stars'
+import { ActivityGarden } from './ActivityGarden'
 import './activity.css'
 
-type Report = { start: string; end: string; npmDownloads: number | null; siteVisits: number | null }
+type Report = { through: string; npmDownloads: number | null; siteVisits: number | null }
 
-const date = new Intl.DateTimeFormat('en', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' })
 const number = new Intl.NumberFormat('en')
 
 export function Activity() {
+  const stars = useGitHubStars()
   const [report, setReport] = useState<Report | null>(null)
   const [loading, setLoading] = useState(true)
   useEffect(() => {
@@ -19,7 +21,7 @@ export function Activity() {
       .then(async response => {
         if (response.ok && response.headers.get('content-type')?.includes('application/json')) {
           const data: Report = await response.json()
-          if (!Number.isNaN(Date.parse(data.start)) && !Number.isNaN(Date.parse(data.end))) setReport(data)
+          if (!Number.isNaN(Date.parse(data.through))) setReport(data)
         }
       })
       .catch(() => {})
@@ -27,15 +29,14 @@ export function Activity() {
     return () => ctrl.abort()
   }, [])
 
-  const display = (value: number | null | undefined) =>
-    typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? number.format(value) : loading ? 'Loading…' : 'Unavailable'
+  const display = (value: number | null | undefined, waiting = loading) =>
+    typeof value === 'number' && Number.isSafeInteger(value) && value >= 0 ? number.format(value) : waiting ? 'Loading…' : 'Unavailable'
 
   return (
     <section className="section activity" id="activity" aria-labelledby="activity-title">
-      <div className="wrap">
-        <div className="activity__panel">
-          <h2 id="activity-title">Project activity</h2>
-          <p className="activity__period">{report ? date.formatRange(new Date(report.start), new Date(report.end)) + ' (UTC)' : 'Last seven complete days (UTC)'}</p>
+      <div className="wrap activity__layout">
+        <div className="activity__copy">
+          <h2 className="h2" id="activity-title">Project <em>activity.</em></h2>
           <dl className="activity__metrics">
             <div>
               <dt><a href={LINKS.npm}>npm downloads</a></dt>
@@ -45,8 +46,13 @@ export function Activity() {
               <dt><a href="https://developers.cloudflare.com/web-analytics/data-metrics/high-level-metrics/">Site visits</a></dt>
               <dd data-available={report?.siteVisits != null}>{display(report?.siteVisits)}</dd>
             </div>
+            <div>
+              <dt><a href={LINKS.github + '/stargazers'}>GitHub stars</a></dt>
+              <dd data-available={stars != null}>{display(stars, stars === undefined)}</dd>
+            </div>
           </dl>
         </div>
+        <ActivityGarden stars={stars ?? 0} />
       </div>
     </section>
   )

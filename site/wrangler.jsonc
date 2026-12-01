@@ -3,6 +3,8 @@
   "name": "palletface",
   "compatibility_date": "2026-11-25",
   "main": "worker.mjs",
+  "durable_objects": { "bindings": [{ "name": "ACTIVITY_HISTORY", "class_name": "ActivityHistory" }] },
+  "migrations": [{ "tag": "activity-history-v1", "new_sqlite_classes": ["ActivityHistory"] }],
   "analytics": { "binding": "ANALYTICS" },
   "assets": {
     "binding": "ASSETS",
@@ -14,5 +16,8 @@
   "workers_dev": false,
   "preview_urls": true,
   // Required by `npx wrangler preview` for Cloudflare Workers PR preview builds.
-  "previews": { "analytics": { "binding": "ANALYTICS" } }
+  "previews": {
+    "analytics": { "binding": "ANALYTICS" },
+    "durable_objects": { "bindings": [{ "name": "ACTIVITY_HISTORY", "class_name": "ActivityHistory" }] }
+  }
 }

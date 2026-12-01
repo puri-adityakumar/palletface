@@ -18,7 +18,7 @@ npm run dev        # http://localhost:5173/
 | --- | --- |
 | `npm run dev` | Start the dev server for the landing page and `/docs/`. |
 | `npm run prototype` | Open the throwaway design prototypes at `/prototype.html`. They are never deployed. |
-| `npm test` | Check the activity reporting period and provider failure handling. |
+| `npm test` | Check lifetime totals, checkpoint recovery, and provider failures. |
 | `npm run typecheck` | Typecheck the site and the library source it imports. |
 | `npm run build` | Typecheck, then build the site into `dist/`. |
 | `npm run preview` | Serve the built `dist/` locally. |
@@ -82,7 +82,9 @@ Pull request builds use the **Previews Base** tab on the same page. Set its root
 
 ## Public activity and search
 
-Cloudflare Web Analytics injects its beacon on the production hostname. The homepage activity section covers the last seven complete UTC days. The Worker requests the same dates from the npm downloads API and Cloudflare's `events.rumPageloadEvents` dataset. It counts direct and externally referred page loads on `palletface.palletism.art`, excluding events marked as bots. Cloudflare applies its sampling weights. The endpoint exposes only the totals and dates. It caches complete reports for an hour and retries partial reports after a minute. Vite alone serves the UI. To exercise the full integration, use a Cloudflare preview with the analytics binding.
+The homepage shows lifetime npm downloads, recorded production site visits, and the current GitHub stargazer count. Downloads and visits include complete UTC dates. Cloudflare Web Analytics measures direct and externally referred page loads on `palletface.palletism.art`, excludes events marked as bots, and applies sampling weights. GitHub stars drive the orbit above the garden, with up to 60 visible marks. Moving the pointer bends nearby stems. Tapping the garden or activating its button sends a breeze. Visitors who prefer reduced motion see a still scene.
+
+The activity Worker starts from a verified checkpoint through November 27, 2026 (708 npm downloads and 33 recorded visits). The npm package was first published on November 21. Cloudflare’s earliest recorded visits were on November 25. The SQLite-backed `ActivityHistory` Durable Object saves each provider’s total and next uncounted date independently. A daily alarm advances those checkpoints after the first request, and the newest three complete dates are re-read for late reports. It returns an unavailable metric if a provider fails or a RUM gap exceeds the verified 184-day retention window. Backfill any expired gap from a verified archive before advancing its checkpoint. Each Worker Preview gets independent storage. The public endpoint exposes only totals and the last reporting date. Complete responses are cached for an hour, partial responses for a minute.
 
 The build generates `/sitemap.xml` from the public app and documentation routes. In Google Search Console, a verified **Domain** property for `palletism.art` already includes this hostname. Use a page filter for `https://palletface.palletism.art/` in the Performance report, or add that address as a URL-prefix property for a dedicated view. If the domain still needs verification, use **Add property → Domain**, enter `palletism.art`, and publish Google's TXT value at `@` in the Cloudflare DNS zone. Keep the record after verification. Under **Sitemaps**, submit `https://palletface.palletism.art/sitemap.xml` once the sitemap is live.
 
