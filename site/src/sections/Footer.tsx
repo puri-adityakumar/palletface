@@ -2,7 +2,6 @@ import { useRef } from 'react'
 import { GitHubMark, Out } from '../components/Pixel'
 import { CliffScene } from '../field/CliffScene'
 import { LINKS, VERSION } from '../lib/content'
-import { Link } from '../lib/router'
 import './footer.css'
 
 const COLUMNS = [
@@ -83,10 +82,8 @@ export function Footer({ seed }: { seed: string }) {
               <ul>
                 {col.links.map(([label, href]) => (
                   <li key={label}>
-                    {href === LINKS.docs ? (
+                    {href.startsWith('/') ? (
                       <a href={href}>{label}</a>
-                    ) : href.startsWith('/') ? (
-                      <Link to={href}>{label}</Link>
                     ) : (
                       <a href={href} target="_blank" rel="noreferrer">
                         {label} <Out />
@@ -113,7 +110,7 @@ export function Footer({ seed }: { seed: string }) {
             </a>
           </span>
           <span>
-            <Link to="/changelog">v{VERSION}</Link> · A sister project of{' '}
+            <a href="/changelog">v{VERSION}</a> · A sister project of{' '}
             <a className="foot__pm" href={LINKS.palletism} target="_blank" rel="noreferrer">
               <span className="brand__pm">
                 palletism<span className="brand__dot">.</span>art

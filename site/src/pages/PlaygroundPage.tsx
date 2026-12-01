@@ -7,7 +7,6 @@ import { Footer } from '../sections/Footer'
 import { callFor, Face, LETTER_STYLES, quote, svgUrl } from '../lib/faces'
 import { useCopy } from '../lib/hooks'
 import { AVATAR_IMPORT, STYLE_COUNT } from '../lib/content'
-import { usePageMeta } from '../lib/router'
 import './page.css'
 
 const PRESETS = [32, 64, 80, 128, 256] as const
@@ -272,7 +271,6 @@ function Sizes({ seed, style, name }: { seed: string; style: StyleSlug; name?: s
 
 /** Build one avatar, then see every style and a range of sizes for the same seed. */
 export function PlaygroundPage() {
-  usePageMeta('Playground · palletface')
   const [seed, setSeed] = useState('ada')
   const [style, setStyle] = useState<StyleSlug>('pixel-sprite')
   const [name, setName] = useState('')

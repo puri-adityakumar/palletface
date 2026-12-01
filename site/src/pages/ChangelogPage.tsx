@@ -6,7 +6,6 @@ import { SubHead } from '../components/SubHead'
 import { Footer } from '../sections/Footer'
 import { LINKS, REPO_API } from '../lib/content'
 import { RELEASES, type Release } from '../lib/releases'
-import { usePageMeta } from '../lib/router'
 import './page.css'
 
 /** Stable releases only. The bundled snapshot shows instantly; a working public API refreshes it. */
@@ -200,14 +199,13 @@ const dateFmt = new Intl.DateTimeFormat('en', { day: 'numeric', month: 'short', 
 
 /** Every GitHub release, newest first, with a contents list that follows the reader. */
 export function ChangelogPage() {
-  usePageMeta('Changelog · palletface')
   const releases = useReleases()
   const sections = useMemo(() => releases.map((r) => ({ release: r, sections: sectionsOf(r) })), [releases])
   const ids = sections.flatMap(({ release, sections }) => [release.tag_name, ...sections.map((s) => s.id)])
   const current = useCurrent(ids)
   const latest = releases[0]?.tag_name
 
-  // usePageMeta scrolls to the top on mount, so a link to one release has to jump again.
+  // The requested release heading appears after React mounts.
   useEffect(() => {
     const id = decodeURIComponent(window.location.hash.slice(1))
     if (id) document.getElementById(id)?.scrollIntoView()

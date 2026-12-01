@@ -5,6 +5,7 @@ import { Showcase } from './sections/Showcase'
 import { Features } from './sections/Features'
 import { Styles } from './sections/Styles'
 import { HowItWorks, QuickStart } from './sections/HowItWorks'
+import { Activity } from './sections/Activity'
 import { People } from './sections/People'
 import { Sponsor } from './sections/Sponsor'
 import { SupportToast } from './sections/SupportToast'
@@ -12,13 +13,12 @@ import { Faq } from './sections/Faq'
 import { Footer } from './sections/Footer'
 import { PlaygroundPage } from './pages/PlaygroundPage'
 import { ChangelogPage } from './pages/ChangelogPage'
-import { usePath } from './lib/router'
 
 const PAPER = '#e7e7e3'
 const INK = '#1d1d1b'
 
 export default function App() {
-  const path = usePath()
+  const path = window.location.pathname.replace(/\.html$|\/$/, '')
   if (path === '/playground') return <PlaygroundPage />
   if (path === '/changelog') return <ChangelogPage />
   return <Landing />
@@ -40,6 +40,7 @@ function Landing() {
         <DitherBand from={PAPER} to={INK} height={72} cell={8} seed="field/band-down" />
         <QuickStart />
         <DitherBand from={INK} to={PAPER} height={72} cell={8} mode="static" seed="field/band-up" />
+        <Activity />
         <People />
         <Sponsor seed={later} />
         <Faq />

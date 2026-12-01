@@ -115,7 +115,7 @@ export function Hero({ seed }: { seed: string }) {
       <div className="hero__grid">
         <div ref={copyRef} className="hero__copy" data-nodig>
           <h1>
-            Generate <span>unique-looking</span> avatars from seeds.
+            Generate <span>SVG avatars</span> from seeds.
           </h1>
           <p className="hero__lede">
             Turn any string, like a user ID, into a <strong>deterministic SVG</strong> in <strong>Node or the browser</strong>. No network requests,{' '}

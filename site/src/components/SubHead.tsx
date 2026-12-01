@@ -1,6 +1,5 @@
 import { Brand } from './Brand'
 import { GitHubLink } from './GitHubLink'
-import { Link } from '../lib/router'
 
 /** The slim header on sub pages: the lockup, then the same links as the landing nav. */
 export function SubHead() {
@@ -9,7 +8,7 @@ export function SubHead() {
       <Brand home="/" />
       <ul>
         <li>
-          <Link to="/">Home</Link>
+          <a href="/">Home</a>
         </li>
         <li>
           <GitHubLink />

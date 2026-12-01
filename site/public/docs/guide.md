@@ -1,6 +1,6 @@
 # palletface docs
 
-`palletface` turns a string into a standalone SVG avatar in Node or the browser. It has zero runtime dependencies.
+palletface is a deterministic SVG avatar generator for JavaScript and TypeScript. Pass a stable user ID to draw a pixel-art profile picture or geometric identicon. The same seed and options return the same SVG in Node and browsers. Rendering works offline and has zero runtime dependencies.
 
 ```sh
 npm install palletface
@@ -171,6 +171,19 @@ Direct renderers take `(seed, px)`. Initial renderers also accept `name` as a th
 The source registry keeps `ascii-letter`, `ascii-field`, and `ascii-face` out of `STYLES`. Saved slugs still render through `palletface` or the `asciiLetter`, `asciiField`, and `asciiFace` exports. Only `ascii-letter` uses `name`. ASCII glyphs use system monospace fonts and can look different across platforms.
 
 ## Integrations
+
+### How do I generate a fallback avatar in React?
+
+Use the user's uploaded photo when it exists. Otherwise, pass a stable user ID to `palletface` and encode the SVG string as an image URL. This component works during server rendering and in the browser. It assumes the user's name is already visible next to the image.
+
+```jsx
+import { palletface } from 'palletface'
+
+export function ProfileAvatar({ userId, photoUrl }) {
+  const src = photoUrl || `data:image/svg+xml;charset=utf-8,${encodeURIComponent(palletface(userId))}`
+  return <img src={src} alt="" width={80} height={80} />
+}
+```
 
 ### Browser with a bundler
 
