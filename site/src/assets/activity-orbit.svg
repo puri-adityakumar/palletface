@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 210">
+  <defs>
+    <path id="star" d="M-1 -3h2v2h2v2h-2v2h-2V1h-2v-2h2z"/>
+  </defs>
+  <path fill="#b6a7e7" d="M17 19h2v2h-2z M279 107h1v1h-1z M238 1h1v1h-1z M197 123h1v1h-1z M156 51h1v1h-1z M115 207h1v1h-1z M74 169h1v1h-1z M33 148h1v1h-1z M295 144h2v2h-2z M254 157h1v1h-1z M213 187h1v1h-1z M172 23h1v1h-1z M131 87h1v1h-1z M90 168h1v1h-1z M49 55h1v1h-1z M8 170h1v1h-1z M270 91h2v2h-2z M229 29h1v1h-1z M188 195h1v1h-1z M147 167h1v1h-1z M106 156h1v1h-1z M65 162h1v1h-1z"/>
+  <path fill="#665780" d="M130 69h1v1h-1z M243 145h1v1h-1z M53 36h1v1h-1z M166 164h1v1h-1z M89 76h1v1h-1z M202 71h1v1h-1z M12 92h2v2h-2z M125 139h1v1h-1z M48 100h1v1h-1z M161 14h1v1h-1z M274 165h1v1h-1z M84 131h1v1h-1z M7 141h2v2h-2z M120 185h1v1h-1z M233 44h1v1h-1z M43 140h1v1h-1z M269 199h1v1h-1z M79 162h1v1h-1z M192 151h1v1h-1z M2 166h2v2h-2z M228 63h1v1h-1z M38 156h1v1h-1z M151 64h1v1h-1z M264 209h1v1h-1z M187 155h1v1h-1z M300 167h2v2h-2z M110 205h1v1h-1z M223 58h1v1h-1z M146 53h1v1h-1z M259 195h1v1h-1z M69 152h1v1h-1z M182 135h1v1h-1z M105 179h1v1h-1z M218 29h1v1h-1z M28 116h1v1h-1z M141 18h1v1h-1z M64 111h1v1h-1z M177 91h1v1h-1z M290 97h2v2h-2z M100 129h1v1h-1z M23 60h1v1h-1z M136 170h1v1h-1z M249 95h1v1h-1z M59 46h1v1h-1z M285 26h2v2h-2z M95 55h1v1h-1z M208 110h1v1h-1z M18 191h1v1h-1z M244 9h1v1h-1z M54 168h1v1h-1z M167 142h1v1h-1z M280 142h2v2h-2z M203 9h1v1h-1z M13 87h1v1h-1z M126 191h1v1h-1z M239 110h1v1h-1z M162 26h1v1h-1z M275 23h2v2h-2z M85 46h1v1h-1z M198 95h1v1h-1z M121 60h1v1h-1z M234 187h1v1h-1z M44 129h1v1h-1z M157 97h1v1h-1z M80 111h1v1h-1z M193 157h1v1h-1z M3 18h1v1h-1z M116 116h1v1h-1z M39 179h1v1h-1z M152 144h1v1h-1z M265 135h2v2h-2z M75 152h1v1h-1z M301 53h1v1h-1z M111 148h1v1h-1z M224 58h1v1h-1z M34 205h1v1h-1z M260 155h2v2h-2z M70 169h1v1h-1z M183 209h1v1h-1z M296 64h1v1h-1z M219 63h1v1h-1z M29 207h1v1h-1z M142 166h1v1h-1z M255 151h2v2h-2z M178 199h1v1h-1z M291 51h1v1h-1z M101 140h1v1h-1z"/>
+  <g fill="none" stroke-width="0.9">
+    <ellipse cx="159" cy="108" rx="144" ry="47" transform="rotate(-31.5 159 108)" stroke="#655f98"/>
+    <ellipse cx="159" cy="108" rx="108" ry="53" transform="rotate(28.6 159 108)" stroke="#514b7a"/>
+    <ellipse cx="159" cy="108" rx="74" ry="65" transform="rotate(-17.2 159 108)" stroke="#464065"/>
+  </g>
+  <path fill="#e4d5ff" d="M154 78h9v3h-9z M145 81h15v3h-15z M142 84h15v3h-15z M139 87h15v3h-15z M136 90h15v3h-15z M133 93h15v3h-15z M151 93h3v3h-3z M133 96h12v3h-12z M148 96h3v3h-3z M133 99h9v3h-9z M145 99h3v3h-3z M130 102h15v3h-15z M130 105h12v3h-12z M130 108h9v3h-9z M133 111h3v3h-3z"/>
+  <path fill="#b49be8" d="M160 81h12v3h-12z M157 84h18v3h-18z M154 87h18v3h-18z M175 87h3v3h-3z M151 90h18v3h-18z M172 90h3v3h-3z M148 93h3v3h-3z M154 93h12v3h-12z M169 93h3v3h-3z M145 96h3v3h-3z M151 96h18v3h-18z M142 99h3v3h-3z M148 99h18v3h-18z M145 102h18v3h-18z M142 105h18v3h-18z M139 108h18v3h-18z M136 111h18v3h-18z M133 114h18v3h-18z M133 117h15v3h-15z M151 117h3v3h-3z M136 120h9v3h-9z M148 120h3v3h-3z M139 123h3v3h-3z M145 123h3v3h-3z M142 126h3v3h-3z"/>
+  <path fill="#8a6bc0" d="M172 87h3v3h-3z M169 90h3v3h-3z M175 90h6v3h-6z M166 93h3v3h-3z M172 93h12v3h-12z M169 96h15v3h-15z M166 99h18v3h-18z M163 102h18v3h-18z M160 105h18v3h-18z M157 108h18v3h-18z M154 111h18v3h-18z M151 114h18v3h-18z M172 114h3v3h-3z M148 117h3v3h-3z M154 117h12v3h-12z M169 117h3v3h-3z M145 120h3v3h-3z M151 120h12v3h-12z M166 120h3v3h-3z M142 123h3v3h-3z M148 123h18v3h-18z M145 126h18v3h-18z M145 129h15v3h-15z M154 132h3v3h-3z"/>
+  <path fill="#563b87" d="M181 102h6v3h-6z M178 105h9v3h-9z M175 108h12v3h-12z M172 111h12v3h-12z M169 114h3v3h-3z M175 114h9v3h-9z M166 117h3v3h-3z M172 117h12v3h-12z M163 120h3v3h-3z M169 120h12v3h-12z M166 123h12v3h-12z M163 126h12v3h-12z M160 129h12v3h-12z M157 132h6v3h-6z"/>
+  <use href="#star" transform="translate(51 149) scale(1.5)" fill="#b0bcff"/>
+  <use href="#star" transform="translate(227 63) scale(2)" fill="#dbc0f9"/>
+  <use href="#star" transform="translate(114 61)" fill="#cabcff"/>
+  <use href="#star" transform="translate(212 166)" fill="#b1a3e6"/>
+</svg>

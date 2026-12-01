@@ -11,6 +11,9 @@ export function Activity() {
   const [report, setReport] = useState<Report | null>(null)
   const [loading, setLoading] = useState(true)
   useEffect(() => {
+    if (window.location.hash === '#activity') {
+      document.getElementById('activity')?.scrollIntoView({ behavior: 'instant' })
+    }
     const ctrl = new AbortController()
     fetch('/api/activity', { signal: ctrl.signal })
       .then(async response => {
@@ -30,20 +33,20 @@ export function Activity() {
   return (
     <section className="section activity" id="activity" aria-labelledby="activity-title">
       <div className="wrap">
-        <div className="section-head">
-          <h2 className="h2" id="activity-title">Project <em>activity.</em></h2>
-          <p className="note">{report ? date.formatRange(new Date(report.start), new Date(report.end)) + ' (UTC)' : 'Last seven complete days (UTC)'}</p>
+        <div className="activity__panel">
+          <h2 id="activity-title">Project activity</h2>
+          <p className="activity__period">{report ? date.formatRange(new Date(report.start), new Date(report.end)) + ' (UTC)' : 'Last seven complete days (UTC)'}</p>
+          <dl className="activity__metrics">
+            <div>
+              <dt><a href={LINKS.npm}>npm downloads</a></dt>
+              <dd data-available={report?.npmDownloads != null}>{display(report?.npmDownloads)}</dd>
+            </div>
+            <div>
+              <dt><a href="https://developers.cloudflare.com/web-analytics/data-metrics/high-level-metrics/">Site visits</a></dt>
+              <dd data-available={report?.siteVisits != null}>{display(report?.siteVisits)}</dd>
+            </div>
+          </dl>
         </div>
-        <dl className="activity__metrics">
-          <div>
-            <dt><a href={LINKS.npm}>npm package downloads</a></dt>
-            <dd>{display(report?.npmDownloads)}</dd>
-          </div>
-          <div>
-            <dt><a href="https://developers.cloudflare.com/web-analytics/data-metrics/high-level-metrics/">Site visits on Cloudflare</a></dt>
-            <dd>{display(report?.siteVisits)}</dd>
-          </div>
-        </dl>
       </div>
     </section>
   )
