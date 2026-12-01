@@ -1,8 +1,12 @@
 # palletface
 
-> ESM library for deterministic SVG avatars in Node and browsers. Install `palletface` from npm. The standalone browser global is `Palletface`.
+> palletface is an MIT-licensed JavaScript and TypeScript library that generates deterministic SVG avatars from a string in Node or the browser. Install `palletface` from npm. The standalone browser bundle exposes `Palletface`.
 
 ## Documentation
 
-- [Integration guide](./docs/guide.md): Installation, `palletface` options, style slugs, browser and server examples, and output guarantees.
-- [Source](https://github.com/puri-adityakumar/palletface): Library implementation and package version.
+- [Complete Markdown guide](https://palletface.palletism.art/docs/guide.md) — installation, rendering examples, and output guarantees.
+- [API reference](https://palletface.palletism.art/docs/api-reference/) — function options, style registry, and version stability.
+- [Styles](https://palletface.palletism.art/docs/styles/) — style slugs and rendered previews.
+- [Integrations](https://palletface.palletism.art/docs/integrations/) — browser and server examples.
+- [Playground](https://palletface.palletism.art/playground) — try a seed and export its SVG.
+- [Source](https://github.com/puri-adityakumar/palletface) — library implementation and releases.

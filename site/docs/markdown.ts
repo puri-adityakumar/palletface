@@ -3,24 +3,24 @@ import { fileURLToPath } from 'node:url'
 import { Marked, Renderer } from 'marked'
 import type { Plugin } from 'vite'
 import { palletface, STYLES, type PalletfaceOptions, type StyleSlug } from '../../src/index.ts'
+import { metadata } from '../search.ts'
 
-const SITE_URL = 'https://palletface.palletism.art'
-const OG_ALT = 'palletface: a unique face for every user, above a chain of avatars in all twelve styles'
 const site = new URL('../', import.meta.url)
 const guide = new URL('../public/docs/guide.md', import.meta.url)
 
 const pages = [
   { slug: '', title: 'Overview', description: 'Generate deterministic SVG avatars with palletface.', group: 'start' },
-  { slug: 'quick-start', title: 'Quick start', description: 'Install palletface and write your first SVG.', group: 'start' },
+  { slug: 'quick-start', title: 'Quick start', description: 'Install palletface from npm and generate a seeded SVG avatar in Node.js.', group: 'start' },
   { slug: 'examples', title: 'Examples', description: 'See common calls next to the avatars they draw.', group: 'start' },
   { slug: 'api-reference', title: 'API reference', description: 'Look up options, errors, the style registry, and output stability.', group: 'reference' },
   { slug: 'styles', title: 'Styles', description: 'Find a style slug, its renderer export, and whether it uses a name.', group: 'reference' },
-  { slug: 'integrations', title: 'Integrations', description: 'Display avatars in a browser or return them from a server.', group: 'reference' },
+  { slug: 'integrations', title: 'Integrations', description: 'Use a generated SVG as a profile picture fallback in React, display it in a browser, or serve it from a Node.js route.', group: 'reference' },
 ].map((page) => {
   const href = `/docs/${page.slug ? `${page.slug}/` : ''}`
   return { ...page, href, entry: `${href.slice(1)}index.html` }
 })
 
+export const docsPaths = pages.map(({ href }) => href)
 export const docsEntries = pages.map(({ entry }) => entry)
 
 const escapeHtml = (text: string) =>
@@ -177,23 +177,7 @@ export function docsMarkdown(): Plugin {
           <p>On this page</p><ul>${sections.join('\n')}</ul>
         </nav>` : ''
         const pageTitle = overview ? 'palletface Docs' : `${page.title} · palletface Docs`
-        const url = `${SITE_URL}${page.href}`
-        const meta = [
-          `<title>${pageTitle}</title>`,
-          `<meta name="description" content="${page.description}" />`,
-          `<link rel="canonical" href="${url}" />`,
-          `<meta property="og:type" content="website" />`,
-          `<meta property="og:url" content="${url}" />`,
-          `<meta property="og:title" content="${pageTitle}" />`,
-          `<meta property="og:description" content="${page.description}" />`,
-          `<meta property="og:image" content="${SITE_URL}/og.png" />`,
-          `<meta property="og:image:width" content="1200" />`,
-          `<meta property="og:image:height" content="630" />`,
-          `<meta property="og:image:alt" content="${OG_ALT}" />`,
-          `<meta name="twitter:card" content="summary_large_image" />`,
-          `<meta name="twitter:image" content="${SITE_URL}/og.png" />`,
-          `<meta name="twitter:image:alt" content="${OG_ALT}" />`,
-        ].join('')
+        const meta = metadata(page.href, pageTitle, page.description)
 
         return template
           .replace('<!-- docs metadata -->', () => meta)

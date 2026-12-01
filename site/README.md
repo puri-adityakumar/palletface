@@ -18,6 +18,7 @@ npm run dev        # http://localhost:5173/
 | --- | --- |
 | `npm run dev` | Start the dev server for the landing page and `/docs/`. |
 | `npm run prototype` | Open the throwaway design prototypes at `/prototype.html`. They are never deployed. |
+| `npm test` | Check the activity reporting period and provider failure handling. |
 | `npm run typecheck` | Typecheck the site and the library source it imports. |
 | `npm run build` | Typecheck, then build the site into `dist/`. |
 | `npm run preview` | Serve the built `dist/` locally. |
@@ -31,7 +32,7 @@ npm run dev        # http://localhost:5173/
 - `src/sections/People.tsx` shows replies to the launch post on X, listed in `src/lib/replies.ts`. The photos in `src/assets/people/` are copies of each person's X profile photo, so the page loads nothing from X.
 - The sponsor list in the Sponsor section shows the GitHub logins in `SPONSORS` in `src/lib/content.ts`, each with a face drawn from the login, then open slots that link to GitHub Sponsors. The support toast thanks each sponsor by name too. The page promises sponsors a spot in the package README, so add each new sponsor to its Sponsor section as well.
 - `src/sections/SupportToast.tsx` is the face in the bottom-right corner that asks for a star or a sponsor. It stays hidden while the hero or the Sponsor section is on screen, and **Not now** hides it for 30 days.
-- `src/pages/` holds the playground at `/playground` and the changelog at `/changelog`. `src/App.tsx` picks the page from the path. The changelog shows only stable releases. It starts from the ones bundled in `src/lib/releases.ts` and refreshes them from the GitHub API when it can, skipping pre-releases.
+- `src/pages/` holds the playground at `/playground` and the changelog at `/changelog`. Each has a static HTML entry for direct links and search crawlers. `src/App.tsx` mounts the interactive page for the current path. The changelog shows only stable releases. It starts from the ones bundled in `src/lib/releases.ts` and refreshes them from the GitHub API when it can, skipping pre-releases.
 - `src/field/SeedField.tsx` draws the seed field on a canvas behind the hero, the sponsor panel, and the footer. Ink cells grow from the seed, paper cells show how many ink neighbours they have, and areas passed as `clear` or `solid` stay paper or ink.
 - `src/components/` and `src/lib/` hold shared pieces: copy buttons, the seed input, pixel icons, avatar helpers, pixel reveals, and the page copy in `lib/content.ts`.
 - `src/prototype/` and `prototype.html` are the five throwaway design prototypes the page grew from. Keep them out of production code. Their extra fonts are dev dependencies.
@@ -54,7 +55,7 @@ The landing page and docs share the pixel bloom in `src/assets/pixel-bloom.svg`,
 
 ## Deploy to Cloudflare
 
-The site is a Cloudflare Worker named `palletface` that serves the built `dist/` folder as static assets. [`wrangler.jsonc`](wrangler.jsonc) holds its settings: the `palletface.palletism.art` custom domain, no `workers.dev` address, and single-page app mode, which serves `index.html` for paths without a file so `/playground` and `/changelog` load directly. `public/_headers` sets caching for hashed assets and a few security headers.
+The Cloudflare Worker named `palletface` serves the built `dist/` folder and the public activity endpoint at `/api/activity`. Use Wrangler 4.145.0 or later for the Analytics SQL binding. [`wrangler.jsonc`](wrangler.jsonc) holds its settings: the `palletface.palletism.art` custom domain, the Analytics SQL binding, and static asset routing. Each public page has its own HTML entry and unknown paths return HTTP 404. `public/_headers` sets caching for hashed assets and a few security headers.
 
 To deploy by hand, build and upload with Wrangler:
 
@@ -78,6 +79,12 @@ To deploy on every push to `main`, connect the repository once in the Cloudflare
 The site builds from the full repository, because it imports the library from `../src`. Cloudflare installs dependencies from `site/package-lock.json` before the build.
 
 Pull request builds use the **Previews Base** tab on the same page. Set its root directory to `site` as well, with the build command `npm run build` and the Preview command `npx wrangler preview`. Cloudflare copies these settings into each branch on its first preview build, so later changes only reach branches that have not built yet. Deleting the Preview with `npx wrangler preview delete` does not reset a branch's copy.
+
+## Public activity and search
+
+Cloudflare Web Analytics injects its beacon on the production hostname. The homepage activity section covers the last seven complete UTC days. The Worker requests the same dates from the npm downloads API and Cloudflare's `events.rumPageloadEvents` dataset. It counts direct and externally referred page loads on `palletface.palletism.art`, excluding events marked as bots. Cloudflare applies its sampling weights. The endpoint exposes only the totals and dates. It caches complete reports for an hour and retries partial reports after a minute. Vite alone serves the UI. To exercise the full integration, use a Cloudflare preview with the analytics binding.
+
+The build generates `/sitemap.xml` from the public app and documentation routes. In Google Search Console, a verified **Domain** property for `palletism.art` already includes this hostname. Use a page filter for `https://palletface.palletism.art/` in the Performance report, or add that address as a URL-prefix property for a dedicated view. If the domain still needs verification, use **Add property → Domain**, enter `palletism.art`, and publish Google's TXT value at `@` in the Cloudflare DNS zone. Keep the record after verification. Under **Sitemaps**, submit `https://palletface.palletism.art/sitemap.xml` once the sitemap is live.
 
 ## After a release
 

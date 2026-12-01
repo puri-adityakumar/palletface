@@ -1,0 +1,24 @@
+.activity__metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1.5rem;
+  margin: 0;
+}
+
+.activity__metrics > div {
+  border-top: 2px solid var(--ink);
+  padding: 1rem 0;
+}
+
+.activity__metrics dt {
+  color: var(--muted);
+  font: 500 0.875rem/1.5 var(--mono);
+}
+
+.activity__metrics dd {
+  margin: 0.5rem 0 0;
+  color: var(--ink);
+  font: 500 clamp(2rem, 5vw, 4rem)/1.1 var(--sans);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.04em;
+}

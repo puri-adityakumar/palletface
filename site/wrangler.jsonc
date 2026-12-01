@@ -1,14 +1,18 @@
 {
-  // Static assets on Cloudflare Workers (built from /site). Run `npm run build` before `npx wrangler deploy` or `npx wrangler preview`.
+  // Static site and public activity counts on Cloudflare Workers (built from /site). Run `npm run build` before `npx wrangler deploy` or `npx wrangler preview`.
   "name": "palletface",
   "compatibility_date": "2026-11-25",
+  "main": "worker.mjs",
+  "analytics": { "binding": "ANALYTICS" },
   "assets": {
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/activity"],
     "directory": "./dist",
-    // /playground and /changelog have no file of their own, so direct links and refreshes need index.html.
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "404-page"
   },
   "routes": [{ "pattern": "palletface.palletism.art", "custom_domain": true }],
   "workers_dev": false,
+  "preview_urls": true,
   // Required by `npx wrangler preview` for Cloudflare Workers PR preview builds.
-  "previews": {}
+  "previews": { "analytics": { "binding": "ANALYTICS" } }
 }
